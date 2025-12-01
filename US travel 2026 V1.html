@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>USA HOOPS TOUR 2025</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Oswald (Headings), Roboto (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@400;500;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --nba-blue: #17408B;
+            --nba-red: #C9082A;
+            --nba-orange: #FA8320;
+            --court-bg: #f3f4f6; /* Light gray/white for content readability */
+            --dark-bg: #111111;
+            --card-bg: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Roboto', 'Noto Sans TC', sans-serif;
+            background-color: var(--court-bg);
+            color: #333;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 80px; /* For bottom nav */
+        }
+
+        /* 籃球風格標題字 */
+        h1, h2, h3, .score-font {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* 頂部計分板風格 Header */
+        header {
+            background: linear-gradient(135deg, #000000 0%, #17408B 100%);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+            border-bottom: 4px solid var(--nba-red);
+        }
+
+        /* 卡片樣式 - 類似球員卡 */
+        .nba-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+            border-top: 4px solid var(--nba-blue);
+            overflow: hidden;
+        }
+        
+        .nba-card.highlight-game {
+            border-top: 4px solid var(--nba-orange);
+            background: linear-gradient(to bottom right, #fff, #fff5eb);
+        }
+
+        /* 按鈕樣式 */
+        .btn-nba {
+            background-color: var(--nba-blue);
+            color: white;
+            border-radius: 4px;
+            padding: 8px 16px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            transition: transform 0.1s;
+            text-transform: uppercase;
+        }
+        .btn-nba:active {
+            transform: scale(0.98);
+            background-color: #0c2b66;
+        }
+        .btn-action {
+            background-color: var(--nba-red);
+        }
+
+        /* 底部導覽列 */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+            border-top: 2px solid var(--nba-orange);
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 10px;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .nav-item.active {
+            color: var(--nba-orange);
+        }
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        /* Input Styles */
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            outline: none;
+        }
+        input:focus {
+            border-color: var(--nba-blue);
+        }
+
+        /* Checklist Item */
+        .check-item input:checked + span {
+            text-decoration: line-through;
+            color: #999;
+        }
+        .check-item input {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        /* Timeline Styles */
+        .timeline-line {
+            border-left: 3px dashed #ccc;
+            margin-left: 14px;
+            padding-left: 20px;
+        }
+        .timeline-event {
+            position: relative;
+            margin-bottom: 24px;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -27px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: white;
+            border: 4px solid var(--nba-blue);
+        }
+        .timeline-event.game-time .timeline-dot {
+            border-color: var(--nba-orange);
+            background-color: var(--nba-orange);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="p-4 sticky top-0 z-50">
+        <div class="flex justify-between items-center max-w-md mx-auto">
+            <div>
+                <h1 class="text-2xl font-bold italic tracking-tighter">USA TOUR <span class="text-orange-500">'25</span></h1>
+                <p class="text-xs text-gray-300 font-roboto tracking-wide">TX & AZ BASKETBALL TRIP</p>
+            </div>
+            <div class="text-right">
+                <div class="bg-gray-800 px-3 py-1 rounded border border-gray-600 text-yellow-400 font-mono text-sm">
+                    <i class="fas fa-basketball-ball animate-bounce mr-1"></i> GAME ON
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="app" class="p-4 max-w-md mx-auto pt-4">
+        <!-- Views will be injected here via JavaScript -->
+    </main>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-item active" onclick="switchTab('plan')">
+            <i class="fas fa-calendar-alt"></i>
+            <span class="font-oswald">ROSTER</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('guide')">
+            <i class="fas fa-map-marked-alt"></i>
+            <span class="font-oswald">SCOUTING</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('wallet')">
+            <i class="fas fa-money-bill-wave"></i>
+            <span class="font-oswald">CAP SPACE</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('lists')">
+            <i class="fas fa-clipboard-list"></i>
+            <span class="font-oswald">PLAYBOOK</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('info')">
+            <i class="fas fa-info-circle"></i>
+            <span class="font-oswald">STATS</span>
+        </div>
+    </nav>
+
+    <script>
+        // --- DATA ---
+        const itinerary = [
+            {
+                date: "1/22-23 (Wed-Thu)",
+                title: "DALLAS: KICKOFF",
+                events: [
+                    { time: "23:40", title: "TPE 出發 (星宇)", icon: "fa-plane-departure", note: "LAX 轉機 4h45m" },
+                    { time: "04:43", title: "抵達 DFW", icon: "fa-plane-arrival", note: "Terminal A" },
+                    { time: "07:00", title: "Rail 橘線往市區", icon: "fa-subway", note: "Akard 站下車 ($3)", highlight: true },
+                    { time: "08:30", title: "Hilton Garden Inn Check-in", icon: "fa-hotel", note: "Downtown Dallas" },
+                    { time: "10:00", title: "Dealey Plaza & Six Floor Museum", icon: "fa-landmark", note: "門票 $25" },
+                    { time: "12:30", title: "午餐: Starship Bagel", icon: "fa-utensils", note: "或 Chick Fil A" },
+                    { time: "14:00", title: "Dallas Museum of Art", icon: "fa-palette", note: "免費" },
+                    { time: "17:00", title: "晚餐: Pecan Lodge (BBQ)", icon: "fa-drumstick-bite", note: "Deep Elum" },
+                    { time: "20:00", title: "超市採買 (Target/CVS)", icon: "fa-shopping-cart" }
+                ]
+            },
+            {
+                date: "1/24 (Fri)",
+                title: "GAME DAY 1: MAVERICKS",
+                events: [
+                    { time: "08:39", title: "前往牛仔村", icon: "fa-train", note: "Victory站搭TRE藍線 -> Ft Worth Central", highlight: true },
+                    { time: "11:30", title: "牛牛遊行 Cattle Drive", icon: "fa-horse-head", note: "免費觀賞" },
+                    { time: "12:00", title: "午餐: H3 Ranch / Riscky's", icon: "fa-utensils" },
+                    { time: "13:30", title: "Rodeo 牛仔競技", icon: "fa-hat-cowboy" },
+                    { time: "16:00", title: "搭 TRE 返回 Victory Station", icon: "fa-train" },
+                    { time: "19:30", title: "NBA: Lakers vs Mavericks", icon: "fa-basketball-ball", note: "AAC 球場 / 小包入場", game: true }
+                ]
+            },
+            {
+                date: "1/25 (Sat)",
+                title: "TRANSFER: HOUSTON",
+                events: [
+                    { time: "05:29", title: "前往 DFW 機場", icon: "fa-taxi", note: "Rail 橘線 (05:29) 或計程車", highlight: true },
+                    { time: "09:30", title: "飛往休士頓 (AA)", icon: "fa-plane", note: "10:47 抵達 IAH" },
+                    { time: "12:30", title: "前往旅館", icon: "fa-taxi", note: "Lyft/Taxi ($27) 到 Cambria Hotel" },
+                    { time: "14:30", title: "Water Wall & Galleria", icon: "fa-camera", note: "購物/退稅" },
+                    { time: "20:00", title: "返回旅館", icon: "fa-bed" }
+                ]
+            },
+            {
+                date: "1/26 (Sun)",
+                title: "HOUSTON: ZOO & RICE U.",
+                events: [
+                    { time: "09:30", title: "Houston Zoo", icon: "fa-hippo", note: "紅線捷運 / 門票$15-20" },
+                    { time: "14:00", title: "Hermann Park & Rice U.", icon: "fa-tree" },
+                    { time: "18:00", title: "晚餐: Cava / Food Court", icon: "fa-utensils" },
+                    { time: "19:30", title: "超市採買 (Fiesta Mart)", icon: "fa-shopping-basket" }
+                ]
+            },
+            {
+                date: "1/27 (Mon)",
+                title: "HOUSTON: NASA",
+                events: [
+                    { time: "09:00", title: "前往 NASA", icon: "fa-shuttle-space", note: "計程車 ($40/30m)", highlight: true },
+                    { time: "10:00", title: "NASA Space Center", icon: "fa-user-astronaut", note: "10am-5pm" },
+                    { time: "16:00", title: "Daikin Park (太空人主場)", icon: "fa-baseball-bat-ball" },
+                    { time: "17:00", title: "逛 Target", icon: "fa-store" }
+                ]
+            },
+            {
+                date: "1/28 (Tue)",
+                title: "GAME DAY 2: ROCKETS",
+                events: [
+                    { time: "11:00", title: "Museum of Fine Arts", icon: "fa-paint-brush", note: "門票 $24" },
+                    { time: "18:00", title: "晚餐: 球場周邊", icon: "fa-burger", note: "China Garden / Rodeo Goat" },
+                    { time: "20:30", title: "NBA: Spurs vs Rockets", icon: "fa-basketball-ball", note: "Toyota Center", game: true }
+                ]
+            },
+            {
+                date: "1/29 (Wed)",
+                title: "GAME DAY 3: SUNS",
+                events: [
+                    { time: "05:30", title: "前往 IAH 機場", icon: "fa-taxi", highlight: true },
+                    { time: "08:15", title: "飛往鳳凰城 (AA)", icon: "fa-plane", note: "10:27 抵達 PHX" },
+                    { time: "12:00", title: "前往旅館 Moxy", icon: "fa-hotel", note: "Skytrain轉輕軌 / 計程車" },
+                    { time: "13:30", title: "午餐: Monroe’s Hot Chicken", icon: "fa-drumstick-bite" },
+                    { time: "15:00", title: "Papago Park", icon: "fa-mountain-sun", note: "沙漠植物園" },
+                    { time: "19:00", title: "NBA: Pistons vs Suns", icon: "fa-basketball-ball", note: "Footprint Center", game: true }
+                ]
+            },
+            {
+                date: "1/30 (Thu)",
+                title: "PHOENIX: DEPARTURE",
+                events: [
+                    { time: "09:00", title: "Chase Field & ASU", icon: "fa-baseball-ball" },
+                    { time: "12:30", title: "前往 PHX 機場", icon: "fa-taxi", note: "Terminal 4", highlight: true },
+                    { time: "16:00", title: "返程航班 (華航)", icon: "fa-plane-departure", note: "PHX -> TPE (22:20)" }
+                ]
+            }
+        ];
+
+        const checklistData = {
+            "隨身包包 (Hand Carry)": [
+                "護照 (拉鍊袋)", "護照影本/簽證", "外幣/信用卡", "手機網卡/SIM針", "酒精/濕紙巾", 
+                "益生菌/藥品", "行動電源 (必帶)", "充電線/轉接頭", "保溫瓶 (空瓶)", "口罩/耳塞/眼罩",
+                "外套 (機上冷)", "頸枕"
+            ],
+            "托運行李 (Checked)": [
+                "衣物 (4上3下)", "內衣褲/襪子", "NBA球賽小包 (18x27x6)", "好走的鞋", "盥洗包/保養品", 
+                "大正感冒粉/止痛藥", "休足時間/撒隆帕斯", "吹風機 (電壓注意)", "收納袋 (髒衣)", "指甲剪/剪刀", "雨傘"
+            ],
+            "重要提醒 (Reminders)": [
+                "列印機票/飯店訂單", "下載 Uber/Lyft", "球場禁帶大包/食物", "帶個袋子裝收據/外幣"
+            ]
+        };
+
+        const guideContent = [
+            {
+                title: "Dealey Plaza & 6th Floor Museum",
+                desc: "甘迺迪總統遇刺歷史現場。博物館位於教科書倉庫六樓，重現當年場景。建議預留 2 小時參觀。",
+                mapUrl: "https://www.openstreetmap.org/export/embed.html?bbox=-96.8095%2C32.7785%2C-96.8075%2C32.7805&layer=mapnik"
+            },
+            {
+                title: "NASA Johnson Space Center",
+                desc: "人類登月指揮中心。必看 Mission Control Center 和土星五號火箭。園區廣大，請穿好走的鞋。",
+                mapUrl: "https://www.openstreetmap.org/export/embed.html?bbox=-95.098%2C29.55%2C-95.090%2C29.56&layer=mapnik"
+            },
+            {
+                title: "Papago Park",
+                desc: "鳳凰城著名的紅岩景觀，Hole-in-the-Rock 是打卡熱點。注意沙漠氣候，補充水分。",
+                mapUrl: "https://www.openstreetmap.org/export/embed.html?bbox=-111.95%2C33.45%2C-111.94%2C33.46&layer=mapnik"
+            }
+        ];
+
+        // --- LOGIC ---
+        // Helpers
+        const save = (key, data) => localStorage.setItem('nba_trip_' + key, JSON.stringify(data));
+        const load = (key, def) => {
+            const d = localStorage.getItem('nba_trip_' + key);
+            return d ? JSON.parse(d) : def;
+        };
+
+        // State
+        let currentTab = 'plan';
+        let expenses = load('expenses', []);
+        let checklistState = load('checklist', {});
+        let memos = load('memos', []);
+        let currencyRate = load('rate', 32.5);
+
+        // DOM
+        const app = document.getElementById('app');
+
+        // Functions
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.querySelector(`.nav-item[onclick="switchTab('${tab}')"]`).classList.add('active');
+            render();
+            window.scrollTo(0, 0);
+        }
+
+        function formatMoney(amount) {
+            return new Intl.NumberFormat('en-US').format(amount);
+        }
+
+        // --- RENDER FUNCTIONS ---
+
+        function render() {
+            app.innerHTML = '';
+            if (currentTab === 'plan') renderPlan();
+            else if (currentTab === 'guide') renderGuide();
+            else if (currentTab === 'wallet') renderWallet();
+            else if (currentTab === 'lists') renderLists();
+            else if (currentTab === 'info') renderInfo();
+        }
+
+        function renderPlan() {
+            let html = `<h2 class="text-2xl font-bold mb-4 border-l-8 border-blue-800 pl-3">GAME PLAN (行程)</h2>`;
+            
+            // Hotel Card
+            html += `
+            <div class="nba-card p-4">
+                <h3 class="text-lg font-bold text-blue-900 mb-2 flex items-center"><i class="fas fa-bed mr-2"></i> BASE CAMP</h3>
+                <ul class="text-sm space-y-2 text-gray-700">
+                    <li><strong>Dallas:</strong> Hilton Garden Inn Downtown</li>
+                    <li><strong>Houston:</strong> Cambria Hotel Downtown</li>
+                    <li><strong>Phoenix:</strong> Moxy Phoenix Downtown</li>
+                </ul>
+            </div>`;
+
+            itinerary.forEach(day => {
+                let eventsHtml = '';
+                day.events.forEach(ev => {
+                    const gameClass = ev.game ? 'game-time' : '';
+                    const highlightText = ev.highlight ? 'text-red-600 font-bold' : 'text-gray-500';
+                    
+                    const mapLink = `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.title)}" target="_blank" class="ml-2 text-blue-600 hover:text-blue-800"><i class="fas fa-map-marker-alt"></i></a>`;
+                    const searchLink = (ev.icon === 'fa-utensils') ? `<a href="https://www.google.com/search?q=${encodeURIComponent(ev.title + ' review')}" target="_blank" class="ml-2 text-orange-500"><i class="fas fa-search"></i></a>` : '';
+
+                    eventsHtml += `
+                    <div class="timeline-event ${gameClass}">
+                        <div class="timeline-dot"></div>
+                        <div class="flex flex-col">
+                            <span class="text-xs font-mono ${highlightText}">${ev.time}</span>
+                            <span class="text-base font-bold text-gray-800 uppercase flex items-center">
+                                <i class="fas ${ev.icon} w-5 text-center mr-2 text-gray-400"></i>
+                                ${ev.title}
+                                ${mapLink} ${searchLink}
+                            </span>
+                            ${ev.note ? `<span class="text-xs text-gray-500 mt-1 pl-7 border-l-2 border-gray-200 ml-1">${ev.note}</span>` : ''}
+                        </div>
+                    </div>`;
+                });
+
+                html += `
+                <div class="nba-card ${day.title.includes('GAME') ? 'highlight-game' : ''} p-4">
+                    <div class="flex justify-between items-center mb-4 border-b-2 border-gray-200 pb-2">
+                        <h3 class="text-xl font-bold text-gray-900">${day.date}</h3>
+                        <span class="bg-gray-800 text-white text-xs px-2 py-1 rounded font-mono">${day.title}</span>
+                    </div>
+                    <div class="timeline-line">
+                        ${eventsHtml}
+                    </div>
+                </div>`;
+            });
+            app.innerHTML = html;
+        }
+
+        function renderGuide() {
+            let html = `<h2 class="text-2xl font-bold mb-4 border-l-8 border-orange-500 pl-3">SCOUTING REPORT</h2>`;
+            guideContent.forEach(item => {
+                html += `
+                <div class="nba-card p-0">
+                    <div class="bg-blue-900 text-white p-3">
+                        <h3 class="text-lg font-bold uppercase">${item.title}</h3>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-sm text-gray-700 leading-relaxed mb-4">${item.desc}</p>
+                        ${item.mapUrl ? `
+                        <div class="rounded border-2 border-gray-300 overflow-hidden">
+                            <iframe width="100%" height="200" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="${item.mapUrl}"></iframe>
+                        </div>` : ''}
+                    </div>
+                </div>`;
+            });
+            app.innerHTML = html;
+        }
+
+        function renderWallet() {
+            const totalUSD = expenses.reduce((acc, cur) => acc + parseFloat(cur.amount), 0);
+            const totalTWD = totalUSD * currencyRate;
+
+            let html = `
+            <h2 class="text-2xl font-bold mb-4 border-l-8 border-green-600 pl-3">CAP SPACE (記帳)</h2>
+            
+            <!-- Scoreboard Style Wallet -->
+            <div class="bg-black text-white p-4 rounded-lg mb-4 border-4 border-gray-700 shadow-lg">
+                <div class="flex justify-between items-center mb-2 border-b border-gray-700 pb-2">
+                    <span class="text-xs text-gray-400 tracking-widest">TOTAL SPENDING</span>
+                    <button onclick="setRate()" class="text-xs bg-gray-800 px-2 py-1 rounded text-orange-400 border border-orange-400">RATE: ${currencyRate}</button>
+                </div>
+                <div class="flex justify-between items-baseline">
+                    <div class="text-center w-1/2 border-r border-gray-800">
+                        <div class="text-xs text-gray-500">NTD</div>
+                        <div class="text-2xl font-mono text-green-400">${formatMoney(totalTWD.toFixed(0))}</div>
+                    </div>
+                    <div class="text-center w-1/2">
+                        <div class="text-xs text-gray-500">USD</div>
+                        <div class="text-xl font-mono text-white">${formatMoney(totalUSD.toFixed(2))}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nba-card p-4">
+                <div class="mb-4">
+                    <label class="text-xs font-bold text-blue-900 block mb-1">CALCULATOR</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="calcInput" placeholder="500+20*3" class="font-mono bg-gray-50">
+                        <button onclick="calculate()" class="btn-nba w-14">=</button>
+                    </div>
+                    <div id="calcResult" class="text-right font-mono font-bold text-orange-600 mt-1 h-5"></div>
+                </div>
+                <div class="space-y-3 border-t-2 border-gray-200 pt-4">
+                    <input type="text" id="itemTitle" placeholder="ITEM (e.g. Dinner)">
+                    <div class="flex gap-2">
+                        <div class="relative flex-1">
+                            <span class="absolute left-3 top-3 text-gray-400 text-xs">$</span>
+                            <input type="number" id="itemPrice" placeholder="USD Amount" class="pl-6">
+                        </div>
+                        <label class="btn-nba bg-gray-700 flex items-center justify-center w-12 cursor-pointer">
+                            <i class="fas fa-camera"></i>
+                            <input type="file" id="imgUpload" accept="image/*" class="hidden" onchange="handleImage(this)">
+                        </label>
+                    </div>
+                    <div id="previewArea" class="hidden text-center p-2 bg-gray-100 rounded">
+                        <img id="imgPreview" class="h-20 mx-auto border border-gray-300">
+                        <span class="text-xs text-green-600 font-bold">PHOTO READY</span>
+                    </div>
+                    <button onclick="addExpense()" class="w-full btn-nba btn-action text-lg">ADD TO CAP</button>
+                </div>
+            </div>
+
+            <div class="space-y-2 pb-20">
+                <h3 class="text-sm font-bold text-gray-500 uppercase tracking-widest">Transaction History</h3>
+                ${expenses.slice().reverse().map((ex, idx) => `
+                <div class="bg-white p-3 rounded border-l-4 border-blue-800 shadow-sm flex items-center">
+                    ${ex.img ? `<div class="w-10 h-10 bg-gray-200 mr-3 flex-shrink-0 bg-cover bg-center rounded cursor-pointer border border-gray-300" style="background-image: url('${ex.img}')" onclick="viewImage('${ex.img}')"></div>` : 
+                               `<div class="w-10 h-10 bg-gray-100 mr-3 flex-shrink-0 flex items-center justify-center text-gray-300 rounded"><i class="fas fa-dollar-sign"></i></div>`}
+                    <div class="flex-1 min-w-0">
+                        <div class="font-bold text-gray-800 truncate">${ex.title}</div>
+                        <div class="text-xs text-gray-400 font-mono">${new Date(ex.date).toLocaleDateString()}</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="font-mono font-bold text-gray-900">$${ex.amount}</div>
+                        <div class="text-xs text-gray-500">NT$${(ex.amount * currencyRate).toFixed(0)}</div>
+                    </div>
+                    <button onclick="removeExpense(${expenses.length - 1 - idx})" class="ml-3 text-gray-300 hover:text-red-600"><i class="fas fa-trash-alt"></i></button>
+                </div>
+                `).join('')}
+            </div>`;
+            app.innerHTML = html;
+        }
+
+        function renderLists() {
+            let html = `<h2 class="text-2xl font-bold mb-4 border-l-8 border-yellow-500 pl-3">PLAYBOOK (清單)</h2>`;
+
+            Object.keys(checklistData).forEach(cat => {
+                html += `
+                <div class="nba-card p-4">
+                    <h3 class="font-bold text-blue-900 mb-3 border-b-2 border-gray-100 pb-1 uppercase">${cat}</h3>
+                    <div class="space-y-2">`;
+                checklistData[cat].forEach(item => {
+                    const checked = checklistState[item] ? 'checked' : '';
+                    html += `
+                    <label class="flex items-center check-item cursor-pointer p-2 hover:bg-gray-50 rounded">
+                        <input type="checkbox" ${checked} onchange="toggleCheck('${item}')" class="h-5 w-5 text-blue-600">
+                        <span class="text-sm font-medium text-gray-700 ml-2">${item}</span>
+                    </label>`;
+                });
+                html += `</div></div>`;
+            });
+
+            // Memos
+            html += `
+            <div class="nba-card p-4 mt-6 bg-gray-100 border-dashed border-2 border-gray-300">
+                <h3 class="font-bold text-gray-700 mb-2">COACH'S NOTES (備忘)</h3>
+                <div class="flex gap-2 mb-3">
+                    <input type="text" id="memoInput" placeholder="Write note..." class="bg-white">
+                    <button onclick="addMemo()" class="btn-nba"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="space-y-2">
+                    ${memos.map((m, idx) => {
+                        const isUrl = m.startsWith('http');
+                        const content = isUrl ? `<a href="${m}" target="_blank" class="text-blue-600 underline truncate block"><i class="fas fa-link mr-1"></i> LINK</a>` : m;
+                        return `
+                        <div class="flex justify-between items-center bg-white p-2 rounded shadow-sm">
+                            <span class="text-sm text-gray-800 flex-1">${content}</span>
+                            <button onclick="removeMemo(${idx})" class="text-gray-300 hover:text-red-500 ml-2"><i class="fas fa-times"></i></button>
+                        </div>`;
+                    }).join('')}
+                </div>
+            </div>`;
+            app.innerHTML = html;
+        }
+
+        function renderInfo() {
+            app.innerHTML = `
+            <h2 class="text-2xl font-bold mb-4 border-l-8 border-gray-800 pl-3">TEAM STATS (資訊)</h2>
+            
+            <div class="nba-card p-4">
+                <h3 class="font-bold text-blue-900 mb-3"><i class="fas fa-cloud-sun"></i> WEATHER REPORT</h3>
+                <div class="grid grid-cols-3 gap-2">
+                    <a href="https://weather.com/weather/today/l/Dallas+TX" target="_blank" class="bg-gray-100 hover:bg-blue-100 p-3 rounded text-center border border-gray-300">
+                        <div class="text-xs font-bold text-gray-500">DAL</div>
+                        <i class="fas fa-temperature-high text-orange-500 my-1"></i>
+                    </a>
+                    <a href="https://weather.com/weather/today/l/Houston+TX" target="_blank" class="bg-gray-100 hover:bg-red-100 p-3 rounded text-center border border-gray-300">
+                        <div class="text-xs font-bold text-gray-500">HOU</div>
+                        <i class="fas fa-sun text-yellow-500 my-1"></i>
+                    </a>
+                    <a href="https://weather.com/weather/today/l/Phoenix+AZ" target="_blank" class="bg-gray-100 hover:bg-orange-100 p-3 rounded text-center border border-gray-300">
+                        <div class="text-xs font-bold text-gray-500">PHX</div>
+                        <i class="fas fa-fire text-red-500 my-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="nba-card p-4 bg-red-50 border-t-4 border-red-600">
+                <h3 class="font-bold text-red-800 mb-2"><i class="fas fa-first-aid"></i> INJURY REPORT (緊急)</h3>
+                <div class="text-sm space-y-2 text-gray-800">
+                    <p><strong>Emergency (USA):</strong> <span class="text-red-600 font-mono text-lg font-bold">911</span></p>
+                    <p><strong>休士頓辦事處:</strong> +1-713-626-7287</p>
+                    <p><strong>外交部急難:</strong> +1-832-654-6228</p>
+                </div>
+            </div>
+
+            <div class="nba-card p-4">
+                <h3 class="font-bold text-gray-800 mb-2"><i class="fas fa-whistle"></i> LEAGUE RULES (注意)</h3>
+                <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                    <li>NO Meat Products (禁帶肉類入境)</li>
+                    <li>NBA Bag Policy: <span class="text-red-600 font-bold">18x27x6 cm MAX</span></li>
+                    <li>Tipping: 15-20% is standard</li>
+                    <li>Safety: Stay alert at night</li>
+                </ul>
+            </div>`;
+        }
+
+        // --- ACTIONS ---
+        let tempImg = null;
+
+        function setRate() {
+            const r = prompt("Enter Exchange Rate (USD->TWD):", currencyRate);
+            if(r && !isNaN(r)) { currencyRate = parseFloat(r); save('rate', currencyRate); renderWallet(); }
+        }
+
+        function calculate() {
+            try {
+                const val = document.getElementById('calcInput').value;
+                const res = Function('"use strict";return (' + val + ')')();
+                document.getElementById('calcResult').innerText = `= ${res}`;
+                document.getElementById('itemPrice').value = res;
+            } catch(e) { document.getElementById('calcResult').innerText = "FOUL!"; }
+        }
+
+        function handleImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const cvs = document.createElement('canvas');
+                        const ctx = cvs.getContext('2d');
+                        const max = 600;
+                        let w = img.width, h = img.height;
+                        if(w > max) { h*=max/w; w=max; }
+                        cvs.width = w; cvs.height = h;
+                        ctx.drawImage(img,0,0,w,h);
+                        tempImg = cvs.toDataURL('image/jpeg', 0.6);
+                        document.getElementById('previewArea').classList.remove('hidden');
+                        document.getElementById('imgPreview').src = tempImg;
+                    }
+                    img.src = e.target.result;
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function addExpense() {
+            const t = document.getElementById('itemTitle').value;
+            const p = document.getElementById('itemPrice').value;
+            if(!t || !p) return alert("MISSING STATS!");
+            expenses.push({title:t, amount:parseFloat(p), img:tempImg, date:new Date().toISOString()});
+            save('expenses', expenses);
+            tempImg = null;
+            renderWallet();
+        }
+
+        function removeExpense(i) {
+            if(confirm('EJECT THIS PLAYER?')) { expenses.splice(i,1); save('expenses', expenses); renderWallet(); }
+        }
+
+        function viewImage(src) {
+            const w = window.open("");
+            w.document.write(`<img src="${src}" style="width:100%">`);
+        }
+
+        function toggleCheck(i) {
+            checklistState[i] = !checklistState[i];
+            save('checklist', checklistState);
+            renderLists();
+        }
+
+        function addMemo() {
+            const v = document.getElementById('memoInput').value;
+            if(v) { memos.push(v); save('memos', memos); renderLists(); }
+        }
+
+        function removeMemo(i) {
+            memos.splice(i,1); save('memos', memos); renderLists();
+        }
+
+        // Init
+        render();
+    </script>
+</body>
+</html>
